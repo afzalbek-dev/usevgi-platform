@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  usevgi-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: usevgi_platform_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DATABASE_URL=sqlite:////app/data/usevgi.db
+      - LOG_LEVEL=INFO
+    volumes:
+      - usevgi_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  usevgi_data:
